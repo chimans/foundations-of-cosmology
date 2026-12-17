@@ -6,7 +6,7 @@ Each question has its own research record. We make no assumption that the seven 
 
 | Research question | Progress |
 |---|---|
-| [01 · What drives accelerated expansion?](#01-dark-energy) | FLRW derivation and numerical transition verified in a flat matter and vacuum model |
+| [01 · What drives accelerated expansion?](#01-dark-energy) | FLRW derivation, numerical transition, distances and Pantheon+ fit |
 | [02 · Is general relativity complete on cosmological scales?](#02-modified-gravity) | Open |
 | [03 · What is dark matter?](#03-dark-matter) | Open |
 | [04 · Did the Universe have a beginning?](#04-quantum-cosmology) | Open |
@@ -523,11 +523,75 @@ Maximum relative differences were $1.69\times10^{-14}$ for C and $4.26\times10^{
 
 **Reference** — D. W. Hogg, [Distance measures in cosmology](https://arxiv.org/abs/astro-ph/9905116), sections 4–7.
 
-### 1.9 Research record and next calculation
+### 1.9 Experiment 03 · Testing the predictions with Pantheon+
+
+**Question.** Does the redshift dependence of measured Type Ia supernova magnitudes favor the accelerating model from Experiment 02, even when each cosmology can adjust its overall magnitude scale?
+
+#### Sample and calibration
+
+We use the [Pantheon+ public release](https://github.com/PantheonPlusSH0ES/DataRelease/tree/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR), specifically Pantheon+SH0ES.dat and Pantheon+SH0ES_STAT+SYS.cov. The latter starts with a dimension of 1,701 followed by 2,893,401 entries in table order. Applying the same $z_{\rm HD}>0.01$ mask to the catalogue and both covariance axes leaves 1,590 light curves with 1,473 distinct CID values. Repeated observations retain their correlations. The redshift cut limits the influence of nearby peculiar motions.
+
+We use corrected apparent magnitudes (m_b_corr) and the released statistical plus systematic covariance. We do not add diagonal uncertainties again or use Cepheid distances, calibrated distance moduli or an external Hubble prior. These data have already undergone survey and light-curve corrections.
+
+Use the integral in Section 1.8 at the flow-corrected redshift $z_{\rm HD}$, with the heliocentric redshift in the observed wavelength factor. Writing $D_M$ for transverse comoving distance,
+
+$$
+D_{L,i}=(1+z_{{\rm HEL},i})D_M(z_{{\rm HD},i}),
+\qquad \mu_i=5\log_{10}(D_{L,i}/\mathrm{Mpc})+25.
+$$
+
+#### Eliminating the unknown magnitude offset
+
+Let $r_i=m_{b,i}^{\rm corr}-\mu_i$ and let $\mathbf{1}$ be the vector of ones. For fixed covariance $C$, the Gaussian objective at offset $b$ is
+
+$$
+\chi^2(b)=(r-b\mathbf{1})^TC^{-1}(r-b\mathbf{1}).
+$$
+
+Setting its derivative to zero gives
+
+$$
+-2\mathbf{1}^TC^{-1}r+2b\mathbf{1}^TC^{-1}\mathbf{1}=0,\qquad
+\hat b=\frac{\mathbf{1}^TC^{-1}r}{\mathbf{1}^TC^{-1}\mathbf{1}}.
+$$
+
+The second derivative is positive. We factor $C=LL^T$, solve $Lv=r$ and $Lu=\mathbf{1}$, and compute $\hat b=u^Tv/(u^Tu)$ and $\chi^2_{\rm prof}=\|v-\hat b u\|^2$. No explicit matrix inverse is needed. Changing the reference $H_0=70$ km/s/Mpc adds a constant to all distance moduli that the offset absorbs. These fits cannot determine $H_0$ independently.
+
+#### Results
+
+| Model | Matter | Vacuum | Minimum chi-square | Difference from flat best |
+|---|---:|---:|---:|---:|
+| A | 0.3000 | 0.7000 | 1406.07 | 3.15 |
+| B | 0.3000 | 0 | 1552.54 | 149.62 |
+| C | 1 | 0 | 2101.15 | 698.23 |
+| Flat, fitted matter density | 0.3316 | 0.6684 | 1402.92 | 0 |
+| Flat, zero acceleration today | 2/3 | 1/3 | 1635.09 | 232.17 |
+| No vacuum, fitted matter density | 0 | 0 | 1451.44 | 48.52 |
+
+![Observed magnitude residuals and profile chi-square](pantheon-fit.png)
+
+Left: each point is a light curve. The plotted residuals retain correlations. Right: the shaded range lies within one unit of the minimum chi-square. We searched $0\le\Omega_m\le1$ in the flat family and solved for the two crossings of $\Delta\chi^2=1$.
+
+$$
+\Omega_m=0.33158^{+0.01842}_{-0.01797},\qquad
+q_0=\tfrac32\Omega_m-1=-0.50264.
+$$
+
+The approximate one-parameter 68% interval for matter density is [0.31361, 0.35000]. The best fit has 1,588 nominal degrees of freedom. [Brout et al. (2022)](https://arxiv.org/abs/2202.04077) report $0.334\pm0.018$ for supernovae alone under flat ΛCDM. This independent profile fit agrees within the quoted uncertainty. We did not reproduce their entire inference pipeline.
+
+The best zero-vacuum model in the search $0\le\Omega_m\le2$ hits the lower boundary. This empty, negatively curved limiting model improves substantially on B, yet still has a chi-square larger by 48.52 than the best flat fit. A boundary solution is not evidence that the Universe is empty. The two families are not nested, so we do not interpret the square root of that difference as a Gaussian significance. The comparison favors acceleration in the models tested. It cannot identify the physical cause or exclude all alternatives.
+
+#### Reproduce and audit
+
+Run **python pantheon.py** with the existing requirements. The script downloads the two public inputs into data/ if missing and verifies their Git blob hashes before reading them. The reported run used preloaded copies from the release. The script checks matrix symmetry, Cholesky factorization, orthogonality after fitting the offset and agreement of 64- and 96-node quadrature at the optimum to within $10^{-10}$ mag.
+
+[Python source](pantheon.py) · [Full results](pantheon-fit.csv) · [Figure](pantheon-fit.png)
+
+### 1.10 Research record and next calculation
 
 Three explanations remain under consideration for this question. A constant vacuum term predicts $w=-1$. A dynamical component can have a time-dependent equation of state $w(z)$. A modified gravitational field equation can change the relation between expansion and stress-energy. Matching the background expansion alone may leave these explanations indistinguishable.
 
-**Next calculation:** compare predicted distance moduli with a documented Type Ia supernova sample using its covariance matrix and a fitted magnitude offset.
+**Next calculation:** repeat the fit with alternative minimum redshifts and compare statistical-only and full covariance results.
 
 Subsequent work will examine the supernova likelihood and systematic uncertainties, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
 
