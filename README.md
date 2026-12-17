@@ -441,11 +441,93 @@ python acceleration.py
 
 [Source](acceleration.py) · [Dependencies](requirements.txt) · [Sampled history](history.csv) · [Checks](checks.txt) · [Figure](expansion.png)
 
-### 1.8 Research record and next calculation
+### 1.8 Numerical experiment 02 · Supernova distances
+
+**Question.** How much fainter would the same standardized Type Ia supernova appear at a fixed redshift in an accelerating model? We compare predictions over 200 redshifts from 0.01 to 2.00. No observed objects enter this calculation.
+
+| Model | Matter | Vacuum | Curvature density | Present q |
+|---|---:|---:|---:|---:|
+| A · Flat with vacuum energy | 0.3 | 0.7 | 0 | −0.55 |
+| B · Open, no vacuum energy | 0.3 | 0 | 0.7 | 0.15 |
+| C · Flat, matter only | 1 | 0 | 0 | 0.50 |
+
+All three use $H_0=70$ km/s/Mpc and negligible radiation. Removing vacuum energy at fixed matter fraction changes spatial curvature. B holds matter fixed relative to A, while C holds flatness fixed. Neither comparison independently isolates the effect of a single parameter.
+
+#### From expansion to distance
+
+Substitute $a=(1+z)^{-1}$ into the first Friedmann equation. With $\Omega_k=1-\Omega_m-\Omega_\Lambda$ and present-day density parameters,
+
+$$
+E(z)=\frac{H(z)}{H_0}=\sqrt{\Omega_m(1+z)^3+\Omega_k(1+z)^2+\Omega_\Lambda},
+\qquad u(z)=\int_0^z\frac{dx}{E(x)}.
+$$
+
+The radial light path gives a line-of-sight comoving distance $(c/H_0)u$. In curved space the area of a sphere depends on its transverse comoving distance. Integrating the radial metric in Section 1.1 and inverting the result gives
+
+$$
+D_L=(1+z)\frac{c}{H_0}
+\begin{cases}
+\sinh(\sqrt{\Omega_k}u)/\sqrt{\Omega_k} & \Omega_k>0,\\
+u & \Omega_k=0,\\
+\sin(\sqrt{-\Omega_k}u)/\sqrt{-\Omega_k} & \Omega_k<0.
+\end{cases}
+$$
+
+The distance modulus is the difference of apparent and absolute magnitudes. For equal intrinsic luminosities and transparent propagation,
+
+$$
+\mu=m-M=5\log_{10}(D_L/\mathrm{Mpc})+25,\qquad
+\Delta\mu_{AB}=5\log_{10}(D_A/D_B),
+$$
+
+$$
+\frac{F_A}{F_B}=\left(\frac{D_B}{D_A}\right)^2=10^{-0.4\Delta\mu_{AB}}.
+$$
+
+Here the subscripts A and B label model luminosity distances. The common Hubble scale cancels in their ratio.
+
+![Predicted distances and magnitude differences](distances.png)
+
+| z | A (Mpc) | B (Mpc) | C (Mpc) | A minus B (mag) | Flux decrease relative to B |
+|---:|---:|---:|---:|---:|---:|
+| 0.10 | 460.30 | 446.21 | 438.48 | 0.0675 | 6.03% |
+| 0.50 | 2832.94 | 2565.19 | 2357.70 | 0.2156 | 18.01% |
+| 1.00 | 6607.66 | 5872.29 | 5017.55 | 0.2562 | 21.02% |
+| 1.50 | 10909.64 | 9795.97 | 7870.50 | 0.2338 | 19.37% |
+| 2.00 | 15539.59 | 14242.63 | 10860.62 | 0.1892 | 16.00% |
+
+At $z=0.5$, the distance increases by 10.44% from B to A. The inverse-square law converts this to an 18.01% decrease in received flux. At higher redshift the magnitude difference eventually shrinks even while both distances grow. A distance integrates the history of expansion and depends on curvature. The maximum separation of the curves does not locate the acceleration transition.
+
+#### Can a flat universe that never accelerates match A?
+
+If $\ddot a\le0$ throughout the interval from emission to today, then $\dot a(t_e)\ge\dot a(t_0)=H_0$. Applying this at every intermediate epoch yields $H(z)\ge H_0(1+z)$. In flat geometry, integration gives
+
+$$
+D_L(z)\le(1+z)\frac{c}{H_0}\ln(1+z).
+$$
+
+At $z=0.5$ this upper bound is 2604.76 Mpc. Model A exceeds it by 228.18 Mpc. This is a consistency test of theoretical predictions. Applying the bound to observations requires calibration and uncertainties. It cannot be applied unchanged to open model B.
+
+#### Reproduction and tests
+
+Run **python distances.py** in the environment from Section 1.7. [Code](distances.py) · [200 predictions](distances.csv) · [Figure](distances.png)
+
+The script integrates with adaptive quadrature and compares model C to the Einstein–de Sitter expression and B to the zero-vacuum Mattig relation, respectively.
+
+$$
+D_C=\frac{2c}{H_0}(1+z-\sqrt{1+z}),\qquad
+D_B=\frac{c}{H_0q_0^2}\left[q_0z+(q_0-1)(\sqrt{1+2q_0z}-1)\right],\quad q_0=0.15.
+$$
+
+Maximum relative differences were $1.69\times10^{-14}$ for C and $4.26\times10^{-13}$ for B. Additional checks cover the low-redshift Hubble law, magnitude-to-flux conversion and the flat coasting bound. Numerical agreement does not quantify astrophysical uncertainty.
+
+**Reference** — D. W. Hogg, [Distance measures in cosmology](https://arxiv.org/abs/astro-ph/9905116), sections 4–7.
+
+### 1.9 Research record and next calculation
 
 Three explanations remain under consideration for this question. A constant vacuum term predicts $w=-1$. A dynamical component can have a time-dependent equation of state $w(z)$. A modified gravitational field equation can change the relation between expansion and stress-energy. Matching the background expansion alone may leave these explanations indistinguishable.
 
-**Next calculation:** compare luminosity distances in accelerating and decelerating models at fixed redshift before fitting any supernova data.
+**Next calculation:** compare predicted distance moduli with a documented Type Ia supernova sample using its covariance matrix and a fitted magnitude offset.
 
 Subsequent work will examine the supernova likelihood and systematic uncertainties, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
 
