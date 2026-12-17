@@ -6,7 +6,7 @@ Each question has its own research record. We make no assumption that the seven 
 
 | Research question | Progress |
 |---|---|
-| [01 · What drives accelerated expansion?](#01-dark-energy) | Observations, transition calculation and full FLRW derivation |
+| [01 · What drives accelerated expansion?](#01-dark-energy) | FLRW derivation and numerical transition verified in a flat matter and vacuum model |
 | [02 · Is general relativity complete on cosmological scales?](#02-modified-gravity) | Open |
 | [03 · What is dark matter?](#03-dark-matter) | Open |
 | [04 · Did the Universe have a beginning?](#04-quantum-cosmology) | Open |
@@ -368,13 +368,86 @@ Each spatial direction contributes one pressure term. This explains the coeffici
 
 **Further reading** — David Tong, [General Relativity, Chapter 4, The Einstein Equations](https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S4.html). Compare time coordinates and curvature conventions before comparing components.
 
-### 1.7 Research record and next calculation
+### 1.7 Numerical experiment 01 · The onset of acceleration
+
+**Question.** Does integrating the acceleration equation recover the transition in Section 1.5 and satisfy the first Friedmann equation throughout the integration?
+
+Use the same flat matter and vacuum model, with $\Omega_{m0}=0.3$, $\Omega_{\Lambda0}=0.7$ and an illustrative $H_0=70$ km/s/Mpc. The last choice sets the conversion to years. The transition redshift at fixed density fractions is independent of this conversion.
+
+Define $\tau=H_0(t-t_0)$ and $v=da/d\tau$. Section 1.5 gives
+
+$$
+\frac{da}{d\tau}=v,\qquad
+\frac{dv}{d\tau}=\Omega_{\Lambda0}a-\frac{\Omega_{m0}}{2a^2},
+\qquad (a(0),v(0))=(1,1).
+$$
+
+The initial velocity follows from $H(t_0)=H_0$. We integrate backward from today over 11 Gyr with DOP853. The solver detects the zero of $q=-a(dv/d\tau)/v^2$. The code verifies positive $q$ immediately before the transition in cosmic time and negative $q$ immediately after it.
+
+![Expansion history, Hubble rate and acceleration versus time relative to today](expansion.png)
+
+The dashed line marks the transition. In the shaded interval the scale factor curves upward while the Hubble parameter still falls. The bottom panel shows $\ddot a/H_0^2$, not $\ddot a/(aH_0^2)$. These quantities have the same zero for positive $a$.
+
+#### Independent check of elapsed time
+
+The event equation already fixes the transition scale factor. Agreement in redshift alone would be a weak test of the integration. Instead, use the first Friedmann equation on the expanding branch to compute elapsed time. With $u=\sqrt{\Omega_{\Lambda0}/\Omega_{m0}}\,a^{3/2}$,
+
+$$
+H_0\,dt=\frac{\sqrt a\,da}{\sqrt{\Omega_{m0}+\Omega_{\Lambda0}a^3}}
+=\frac{2}{3\sqrt{\Omega_{\Lambda0}}}\frac{du}{\sqrt{1+u^2}}.
+$$
+
+Choose the integration constant so that the model time vanishes at $a=0$. Only differences of this time enter our comparison.
+
+$$
+t(a)=\frac{2}{3H_0\sqrt{\Omega_{\Lambda0}}}
+\operatorname{arsinh}\left(\sqrt{\frac{\Omega_{\Lambda0}}{\Omega_{m0}}}a^{3/2}\right).
+$$
+
+The analytic lookback time is $t(1)-t(a_{\rm tr})$. Inverting the same expression yields the reference trajectory used at 1,101 evenly spaced times.
+
+| Quantity | Result |
+|---|---:|
+| Transition scale factor | 0.59840848 |
+| Transition redshift | 0.67109931 |
+| Lookback time, numerical and analytic to six decimals | 6.137892 Gyr |
+| Present deceleration parameter | −0.55 |
+
+The relative constraint residual is the absolute value of $(v/a)^2/(\Omega_{m0}a^{-3}+\Omega_{\Lambda0})-1$. The following diagnostics compare relative solver tolerances of $10^{-6}$ and $10^{-12}$, each with absolute tolerance one hundredth as large.
+
+~~~
+a_transition = 0.598408480589
+z_transition = 0.671099311655
+absolute z error = 0.000e+00
+lookback (Gyr), numerical = 6.137892269298
+lookback (Gyr), analytic = 6.137892269295
+absolute time error (Gyr), coarse = 3.546e-08
+absolute time error (Gyr), fine = 3.682e-12
+maximum absolute scale factor error = 7.477e-13
+maximum relative Friedmann residual = 2.951e-12
+q today = -0.550
+~~~
+
+The time error decreased as the tolerance tightened. The reported zero redshift difference reflects floating-point rounding. These errors measure numerical consistency within one model. They do not measure observational uncertainty or establish the physical origin of acceleration.
+
+#### Reproduce the calculation
+
+Run with Python 3.12 from the repository root in a virtual environment.
+
+~~~bash
+python -m pip install -r requirements.txt
+python acceleration.py
+~~~
+
+[Source](acceleration.py) · [Dependencies](requirements.txt) · [Sampled history](history.csv) · [Checks](checks.txt) · [Figure](expansion.png)
+
+### 1.8 Research record and next calculation
 
 Three explanations remain under consideration for this question. A constant vacuum term predicts $w=-1$. A dynamical component can have a time-dependent equation of state $w(z)$. A modified gravitational field equation can change the relation between expansion and stress-energy. Matching the background expansion alone may leave these explanations indistinguishable.
 
-**Next calculation:** independently reproduce the transition in Section 1.5 by finding the zero of the deceleration parameter numerically. Compare with the exact result and test the sign on both sides.
+**Next calculation:** compare luminosity distances in accelerating and decelerating models at fixed redshift before fitting any supernova data.
 
-Subsequent work will examine the supernova likelihood and systematic uncertainties, reproduce the analytic transition numerically, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
+Subsequent work will examine the supernova likelihood and systematic uncertainties, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
 
 ## 02 Modified gravity
 

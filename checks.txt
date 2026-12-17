@@ -1,0 +1,10 @@
+a_transition = 0.598408480589
+z_transition = 0.671099311655
+absolute z error = 0.000e+00
+lookback (Gyr), numerical = 6.137892269298
+lookback (Gyr), analytic = 6.137892269295
+absolute time error (Gyr), coarse = 3.546e-08
+absolute time error (Gyr), fine = 3.682e-12
+maximum absolute scale factor error = 7.477e-13
+maximum relative Friedmann residual = 2.951e-12
+q today = -0.550
