@@ -587,11 +587,56 @@ Run **python pantheon.py** with the existing requirements. The script downloads 
 
 [Python source](pantheon.py) · [Full results](pantheon-fit.csv) · [Figure](pantheon-fit.png)
 
-### 1.10 Research record and next calculation
+### 1.10 Experiment 04 · Sensitivity to redshift selection and covariance
+
+**Does the inference of present acceleration survive changes in the nearby sample and the error model?** We repeat the flat matter plus vacuum fit from Section 1.9. Only the minimum Hubble-diagram redshift and covariance choice change. The reference analysis remains the full covariance at $z_{\rm HD}>0.01$.
+
+For each cut $c$, let $P_c$ select rows with $z_{\rm HD}>c$. For either released covariance $C$, use
+
+$$
+r_c=P_c r,\qquad C_c=P_c C P_c^T.
+$$
+
+We select both axes before Cholesky factorization. Taking a submatrix of the full precision matrix would condition on discarded measurements. The statistical-only release retains correlations between repeated light curves. Both analyses use the same corrected magnitudes. Switching covariance changes the relative weight of residuals, so both the minimum and the width of the profile can move.
+
+For each fit we independently profile the magnitude offset, minimize over $0\le\Omega_m\le1$ and find the two roots of $\chi^2_{\rm prof}-\chi^2_{\min}=1$. Neglecting radiation in flat ΛCDM,
+
+$$
+q_0=\tfrac32\Omega_m-1,\qquad q_0<0\iff\Omega_m<2/3.
+$$
+
+The final column compares the zero-acceleration boundary with the best fit within that row. Raw chi-square values are not comparable across changing samples or covariance matrices.
+
+| Covariance | Minimum z | Curves | Distinct IDs | Matter density | Profile interval | q today | Δχ² at q = 0 |
+|---|---:|---:|---:|---:|---|---:|---:|
+| Full | 0.005 | 1672 | 1523 | 0.33925 | [0.32129, 0.35766] | -0.49112 | 225.18 |
+| Full | 0.01 | 1590 | 1473 | 0.33158 | [0.31361, 0.35000] | -0.50264 | 232.17 |
+| Full | 0.02 | 1436 | 1358 | 0.32950 | [0.31132, 0.34815] | -0.50575 | 228.20 |
+| Full | 0.03 | 1233 | 1199 | 0.33844 | [0.31903, 0.35841] | -0.49234 | 189.10 |
+| Full | 0.05 | 1056 | 1050 | 0.33216 | [0.31077, 0.35430] | -0.50175 | 153.44 |
+| Full | 0.1 | 960 | 960 | 0.33288 | [0.30836, 0.35851] | -0.50067 | 109.85 |
+| Statistical | 0.005 | 1672 | 1523 | 0.34874 | [0.33585, 0.36185] | -0.47689 | 429.77 |
+| Statistical | 0.01 | 1590 | 1473 | 0.34784 | [0.33483, 0.36106] | -0.47824 | 423.42 |
+| Statistical | 0.02 | 1436 | 1358 | 0.34158 | [0.32821, 0.35517] | -0.48764 | 409.37 |
+| Statistical | 0.03 | 1233 | 1199 | 0.35254 | [0.33769, 0.36770] | -0.47119 | 306.66 |
+| Statistical | 0.05 | 1056 | 1050 | 0.34224 | [0.32536, 0.35957] | -0.48664 | 237.37 |
+| Statistical | 0.1 | 960 | 960 | 0.33700 | [0.31825, 0.35636] | -0.49451 | 188.20 |
+
+![Matter density profiles under twelve analysis choices](sensitivity.png)
+
+The dashed line shows the reference estimate. Across the six full-covariance fits the estimates span 0.32950 to 0.33925. At the reference cut, including systematic covariance shifts the estimate from 0.34784 to 0.33158. The interval widens from 0.02622 to 0.03639, an increase of about 38.8%. This measures the effect of using the released covariance model. It does not isolate a particular systematic bias.
+
+Every fitted present deceleration parameter is negative. The samples overlap and the covariance choices reuse the same observations, so the twelve fits are correlated sensitivity checks. The low cut of 0.005 is exploratory because peculiar velocities have greater relative impact nearby. These checks do not establish that vacuum energy is the cause or that its density is constant.
+
+**Reproduction.** Run **python sensitivity.py** with the existing requirements. It uses the two inputs from Experiment 03 and Pantheon+SH0ES_STATONLY.cov from the [official release](https://github.com/PantheonPlusSH0ES/DataRelease/tree/main/Pantheon%2B_Data/4_DISTANCES_AND_COVAR). The run used local files with verified Git blob hashes. Missing inputs are downloaded automatically. The script checks matrix symmetry, positive definiteness, quadrature convergence, profile endpoints and recovery of the Experiment 03 reference minimum.
+
+[Script](sensitivity.py) · [Numerical results](sensitivity.csv) · [Figure](sensitivity.png)
+
+### 1.11 Research record and next calculation
 
 Three explanations remain under consideration for this question. A constant vacuum term predicts $w=-1$. A dynamical component can have a time-dependent equation of state $w(z)$. A modified gravitational field equation can change the relation between expansion and stress-energy. Matching the background expansion alone may leave these explanations indistinguishable.
 
-**Next calculation:** repeat the fit with alternative minimum redshifts and compare statistical-only and full covariance results.
+**Next calculation:** fit a free constant equation-of-state parameter in flat wCDM and examine its degeneracy with matter density before allowing redshift evolution.
 
 Subsequent work will examine the supernova likelihood and systematic uncertainties, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
 
