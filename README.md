@@ -632,11 +632,77 @@ Every fitted present deceleration parameter is negative. The samples overlap and
 
 [Script](sensitivity.py) · [Numerical results](sensitivity.csv) · [Figure](sensitivity.png)
 
-### 1.11 Research record and next calculation
+### 1.11 Experiment 05 · Does Pantheon+ require a departure from vacuum energy?
+
+We keep spatial flatness, general relativity, pressureless matter and a separately conserved dark component. We now estimate its constant pressure-to-energy-density ratio $w$ together with the present matter fraction. This tests the restriction $w=-1$. Both models hold $w$ constant in time.
+
+#### From pressure to an observable
+
+With $p_X=w\rho_X c^2$, conservation gives
+
+$$
+\dot\rho_X+3H(1+w)\rho_X=0,\qquad
+\int_{\rho_{X0}}^{\rho_X}\frac{d\rho}{\rho}
+=-3(1+w)\int_1^a\frac{da'}{a'}.
+$$
+
+Exponentiating and using $a=1/(1+z)$ yields
+
+$$
+\rho_X(z)=\rho_{X0}(1+z)^{3(1+w)},\qquad
+E^2(z)=\Omega_m(1+z)^3+(1-\Omega_m)(1+z)^{3(1+w)}.
+$$
+
+The second term is constant at $w=-1$. From the acceleration equation,
+
+$$
+q_0=\frac12[1+3w(1-\Omega_m)].
+$$
+
+The low-redshift distance expansion in Section 1.2 therefore constrains a combination of the two parameters at second order. Increasing the matter fraction can be partly compensated by making $w$ more negative. Higher-redshift distances help distinguish those possibilities.
+
+#### Likelihood and checks
+
+We use the same 1,590 light curves, redshift convention, full covariance and profiled magnitude offset as Section 1.9. We vary $0\le\Omega_m\le1$ and $-3\le w\le-0.1$. No external matter-density prior or absolute luminosity calibration enters the fit. Three optimization starts agreed within 0.00001 in chi-square. At the optimum, changing the integration rule from 32 to 96 nodes changed chi-square by less than 0.0000001. Fixing $w=-1$ reproduces the earlier minimum.
+
+| Flat model | Matter fraction | w | q today | Minimum chi-square | Degrees of freedom |
+|---|---:|---:|---:|---:|---:|
+| Vacuum energy | 0.33158 | −1 | −0.50264 | 1402.91913 | 1588 |
+| Free constant w | 0.28837 | −0.89443 | −0.45475 | 1402.46680 | 1587 |
+
+For each parameter we minimize over the other parameter and the offset. The approximate one-dimensional profile intervals use increases in chi-square of 1 and 3.84146 respectively.
+
+| Parameter | Estimate | 68% interval | 95% interval |
+|---|---:|---:|---:|
+| Matter fraction | 0.28837 | [0.20976, 0.35339] | [0.11798, 0.40583] |
+| w | −0.89443 | [−1.05446, −0.75230] | [−1.22634, −0.63154] |
+
+![Joint confidence regions for matter density and constant w](wcdm.png)
+
+The joint contours use two-parameter thresholds of 2.30 and 5.99 on a 71 by 71 display grid. The dark dot is the continuous optimum and the orange diamond is the best fit at fixed $w=-1$. The shaded regions show why the matter estimate becomes much less precise when the pressure is free.
+
+#### What the improvement means
+
+The restricted model is nested in the free model. With fixed covariance, the likelihood-ratio statistic is
+
+$$
+-2\ln\frac{L_{\rm restricted}}{L_{\rm free}}
+=1402.91913-1402.46680=0.45233.
+$$
+
+Under the usual large-sample one-degree-of-freedom approximation the upper-tail probability is 0.5012. A change at least this large is common under the restriction. This probability does not assign odds to either model. The observations do not require a departure from vacuum energy within this comparison.
+
+[Brout et al. (2022)](https://arxiv.org/abs/2202.04077) report $w=-0.90\pm0.14$ for supernovae alone in flat constant-w cosmology. Our profile calculation is consistent with that benchmark. It uses the same survey and is not an independent observational confirmation.
+
+**Reproduction.** Run **python wcdm.py** with the existing requirements. Experiment 03 data files are reused if present and verified against their Git hashes. Missing inputs are downloaded from the public release.
+
+[Python source](wcdm.py) · [Fits](wcdm.csv) · [Profile intervals](wcdm-intervals.csv) · [Figure](wcdm.png)
+
+### 1.12 Research record and next calculation
 
 Three explanations remain under consideration for this question. A constant vacuum term predicts $w=-1$. A dynamical component can have a time-dependent equation of state $w(z)$. A modified gravitational field equation can change the relation between expansion and stress-energy. Matching the background expansion alone may leave these explanations indistinguishable.
 
-**Next calculation:** fit a free constant equation-of-state parameter in flat wCDM and examine its degeneracy with matter density before allowing redshift evolution.
+**Next calculation:** test the extension $w(a)=w_0+w_a(1-a)$ against constant w and check how strongly supernovae alone constrain the evolution parameter.
 
 Subsequent work will examine the supernova likelihood and systematic uncertainties, and compare model predictions with observations. Record datasets, versions, assumptions, code, tests, uncertainties and negative results alongside each calculation.
 
